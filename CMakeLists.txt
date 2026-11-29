@@ -430,17 +430,17 @@ add_dependency_project_package(libffi 3.4.4)
 
 ExternalProject_Add(zstd
     DOWNLOAD_DIR ${CMAKE_SOURCE_DIR}/downloads
-    URL https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz
-    URL_HASH SHA256=eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3
+    URL https://github.com/facebook/zstd/releases/download/v1.6.0/zstd-1.6.0.tar.gz
+    URL_HASH SHA256=2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8
     PATCH_COMMAND ${PATCH} -p1 -i ${CMAKE_SOURCE_DIR}/patches/$(TargetName).diff
     SOURCE_SUBDIR build/cmake
     CMAKE_ARGS
         ${ADDITIONAL_ARGS}
         -DCMAKE_INSTALL_PREFIX:PATH=${INSTALL_PREFIX}
         -DZSTD_BUILD_STATIC:BOOL=ON
-        -DZSTD_BUILD_DYNAMIC:BOOL=OFF
+        -DZSTD_BUILD_SHARED:BOOL=OFF
 )
-add_dependency_project_package(zstd 1.5.7)
+add_dependency_project_package(zstd 1.6.0)
 
 ExternalProject_Add(python
     DEPENDS bzip2 openssl sqlite zlib expat libffi xz zstd
