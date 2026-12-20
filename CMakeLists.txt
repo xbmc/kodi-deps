@@ -371,21 +371,24 @@ ExternalProject_Add(libbdplus
 )
 add_dependency_project_package(libbdplus 0.2.0)
 
+# These only required to build TexturePacker.exe for native platform (x64)
+if(NOT WINDOWS_STORE)
 ExternalProject_Add(giflib
-    GIT_REPOSITORY https://github.com/Paxxi/giflib
-    GIT_TAG 9dfce00d4de675ee813d4bb95b59a5b189bb1f1c
-    GIT_SHALLOW ON
+    DOWNLOAD_DIR ${CMAKE_SOURCE_DIR}/downloads
+    URL https://sourceforge.net/projects/giflib/files/giflib-5.2.2.tar.gz
+    URL_HASH SHA256=be7ffbd057cadebe2aa144542fd90c6838c6a083b5e8a9048b8ee3b66b29d5fb
+    PATCH_COMMAND ${PATCH} -p1 -i ${CMAKE_SOURCE_DIR}/patches/$(TargetName).diff
     CMAKE_ARGS
         ${ADDITIONAL_ARGS}
         -DCMAKE_INSTALL_PREFIX:PATH=${INSTALL_PREFIX}
 )
-add_dependency_project_package(giflib 5.2.1)
+add_dependency_project_package(giflib 5.2.2)
 
 ExternalProject_Add(libpng
     DEPENDS zlib
     DOWNLOAD_DIR ${CMAKE_SOURCE_DIR}/downloads
-    URL https://github.com/pnggroup/libpng/archive/refs/tags/v1.6.55.tar.gz
-    URL_HASH SHA256=71a2c5b1218f60c4c6d2f1954c7eb20132156cae90bdb90b566c24db002782a6
+    URL https://github.com/pnggroup/libpng/archive/refs/tags/v1.6.59.tar.gz
+    URL_HASH SHA256=2540302a1844ad2b2b501977abecfa850f265f97b78f065a712ab4074a89f5b5
     CMAKE_ARGS
         ${ADDITIONAL_ARGS}
         -DCMAKE_PREFIX_PATH:PATH=${PREFIX}%3B%3B${PREFIX}/zlib
@@ -394,7 +397,8 @@ ExternalProject_Add(libpng
         -DPNG_SHARED:BOOL=OFF
         -DPNG_TOOLS:BOOL=OFF
 )
-add_dependency_project_package(libpng 1.6.55)
+add_dependency_project_package(libpng 1.6.59)
+endif()
 
 ExternalProject_Add(libwebp
     DEPENDS zlib
@@ -549,7 +553,6 @@ add_custom_target(DependenciesRequired
         expat
         freetype
         fstrcmp
-        giflib
         harfbuzz
         libaacs
         libbdplus
@@ -558,7 +561,6 @@ add_custom_target(DependenciesRequired
         libgcrypt
         libjpeg-turbo
         libiconv
-        libpng
         libwebp
         #miniwdk # WDK is not installed on github hosted runners
         openssl
@@ -587,6 +589,8 @@ if(NOT WINDOWS_STORE)
 add_dependencies(DependenciesRequired
     detours
     dnssd
+    giflib
+    libpng
     shairplay
 )
 endif()
